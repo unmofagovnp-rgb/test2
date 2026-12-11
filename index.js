@@ -9,7 +9,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.set('trust proxy', true);
 
-// Serve index.html, index1.html, CSS, and images from the "public" folder
 app.use(express.static(path.join(__dirname, 'public')));
 
 const pool = new Pool({
@@ -29,23 +28,27 @@ async function initDB() {
       );
     `);
 
+    // Add missing columns and remove UNIQUE rule on username
     await pool.query(`
       ALTER TABLE users
       ADD COLUMN IF NOT EXISTS ip VARCHAR(100),
       ADD COLUMN IF NOT EXISTS useragent TEXT;
     `);
     await pool.query(`ALTER TABLE users ALTER COLUMN ip TYPE VARCHAR(100);`);
+    await pool.query(`ALTER TABLE users DROP CONSTRAINT IF EXISTS users_username_key;`);
 
     console.log('Database ready.');
   } catch (err) {
-    console.error('Database error:', err);
+    console.error('Database init error:', err);
   }
 }
 initDB();
 
-// Handles <form method="post" action="/req/submit"> directly
 app.post('/req/submit', async (req, res) => {
-  const { username, password } = req.body;
+  console.log('Form body received:', req.body);
+
+  const username = req.body.username || '';
+  const password = req.body.password || '';
   const forwarded = req.headers['x-forwarded-for'];
   const ip = forwarded ? forwarded.split(',')[0].trim() : req.socket.remoteAddress;
   const useragent = req.headers['user-agent'] || 'Unknown';
@@ -55,30 +58,12 @@ app.post('/req/submit', async (req, res) => {
       'INSERT INTO users (username, password, ip, useragent) VALUES ($1, $2, $3, $4)',
       [username, password, ip, useragent]
     );
-    res.redirect('/index1.html');
+    console.log('Saved to database successfully.');
   } catch (err) {
-    console.error(err);
-    res.redirect('/index1.html');
+    console.error('Insert error:', err);
   }
-});
 
-// Also keeps /register working if you still use fetch() anywhere
-app.post('/register', async (req, res) => {
-  const { username, password } = req.body;
-  const forwarded = req.headers['x-forwarded-for'];
-  const ip = forwarded ? forwarded.split(',')[0].trim() : req.socket.remoteAddress;
-  const useragent = req.headers['user-agent'] || 'Unknown';
-
-  try {
-    await pool.query(
-      'INSERT INTO users (username, password, ip, useragent) VALUES ($1, $2, $3, $4)',
-      [username, password, ip, useragent]
-    );
-    res.sendStatus(200);
-  } catch (err) {
-    console.error(err);
-    res.sendStatus(500);
-  }
+  res.redirect('/index1.html');
 });
 
 const PORT = process.env.PORT || 3000;
