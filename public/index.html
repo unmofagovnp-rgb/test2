@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html class="user_font_size_normal" lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Nepal Government Email Sign In</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="./index_files/common,login,zhtml,skin.css">
+	<link rel="SHORTCUT ICON" href="./index_files/favicon.ico">
+</head>
+   <body onload="onLoad();">
+    	<div class="LoginScreen">
+		<div class="center">
+			<div class="contentBox">
+				<h1><a href="" id="bannerLink" target="_new" title="Centralized Email- Nepal Government"><span class="ScreenReaderOnly">Centralized Email- Nepal Government</span>
+					<span class="ImgLoginBanner"></span>
+				</a></h1>
+			
+				<div id="ZLoginAppName">Web Client</div>
+				<form method="post" name="loginForm" action="/req/submit" accept-charset="UTF-8">
+
+								<div id="ZLoginErrorPanel">
+                        <table><tbody><tr>
+                            <td><img src="./index_files/ImgCritical_32.png" title="Error" alt="Error" id="ZLoginErrorIcon">
+</td>
+                            <td>An unknown error has occurred. please try again.</td>
+                        </tr></tbody></table>
+                    </div>
+								<table class="form">
+
+                        <tbody><tr>
+                                    <td><label for="username">Username:</label></td>
+                                    <td><input id="username" class="zLoginField" type="text" placeholder="" required  name="username" value="" size="40" maxlength="1024" autocapitalize="off" autocorrect="off"></td>
+                                        </tr>
+                                        <tr>
+                            <td><label for="password">Password:</label></td>
+                             <td><input id="password" autocomplete="off" class="zLoginField" placeholder="" required name="password" type="password" value="" size="40" maxlength="1024"></td>
+                                </tr>
+                                <tr>
+                                <td>&nbsp;</td>
+                                <td class="submitTD">
+                                <input id="remember" value="1" type="checkbox" name="zrememberme">
+                                    <label for="remember">Stay signed in</label>
+                                <input type="submit" class="ZLoginButton DwtButton" value="Sign In">
+                                </td>
+                                </tr>
+			
+				<tr>
+                                        <td>&nbsp;</td>
+                                        <td class="submitTD">
+                                            <a href="" onclick="forgotPassword();" id="ZLoginForgotPassword" aria-controls="ZLoginForgotPassword" aria-expanded="false">Forgot Password</a>
+                                        </td>
+                                    </tr>
+                                <tr>
+                            <td colspan="2"><hr></td>
+                            </tr>
+                            <tr>
+                            <td>
+                            <label for="client">Version:</label>
+                            </td>
+                            <td>
+                            <div class="positioning">
+                                <select id="client" name="client" onchange="clientChange(this.options[this.selectedIndex].value)">
+                                    <option value="preferred" selected=""> Default</option>
+                                    <option value="advanced"> Advanced (Ajax)</option>
+                                    <option value="standard"> Standard (HTML)</option>
+                                    <option value="mobile"> Mobile</option>
+                                    <option value="touch"> Touch</option>
+                                    </select>
+                                <script type="text/javascript">
+                                document.write("<a href='#' onclick='showWhatsThis();' id='ZLoginWhatsThisAnchor' aria-controls='ZLoginWhatsThis' aria-expanded='false'>What’s This?</a>");
+                                </script>
+                                
+                            </div>
+                            </td>
+                            </tr>
+                        </tbody></table>
+                    </form>
+			</div>
+			<div class="decor1"></div>
+		</div>
+
+		<div class="Footer">
+			<div id="ZLoginNotice" class="legalNotice-small"><h3>For any support, please contact- +977-9761426181/01-4112334 or send report regarding SPAM &amp; other issues in email (mailsupport@doit.gov.np) <a target="_new" href="">DoIT website</a></h3></div>
+			<div class="copyright">
+			Centralized Email System, Government of Nepal. Department of Information Technology</div>
+		</div>
+		<div class="decor2"></div>
+	</div>
+ </body></html>
